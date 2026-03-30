@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wedding Day Timeline</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Sparkle hearts background -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <div class="container">
+      <!-- ── Header ── -->
+      <div class="header">
+        <span class="crown">✦ ♥ ✦</span>
+        <h1>Bride <span class="ampersand">&amp;</span> Groom</h1>
+        <h2>Date: ________________</h2>
+        <div class="divider"><span></span><em>💍</em><span></span></div>
+      </div>
+
+      <!-- ── Couple photo ── -->
+      <div class="couple-photo-wrap" id="couple-photo-wrap">
+        <!--
+        OPTION A — upload at runtime via the click-to-upload button below.
+        OPTION B — replace the label below with a plain <img> pointing to your file:
+                   <img src="your-photo.jpg" alt="Bride & Groom" />
+      -->
+        <label class="photo-upload-label" for="photo-input">
+          <span class="upload-icon">📷</span>
+          <span>Add our photo</span>
+        </label>
+        <input type="file" id="photo-input" accept="image/*" />
+      </div>
+
+      <!-- ── Timeline ── -->
+      <table class="timeline">
+        <tbody id="timeline"></tbody>
+      </table>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

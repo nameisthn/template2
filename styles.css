@@ -1,0 +1,255 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;500&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Body & background ── */
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: #fdf6f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, #ffe0ec 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 80%, #fce4d6 0%, transparent 60%),
+    radial-gradient(ellipse 70% 40% at 50% 50%, #fff0f5 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Sparkle canvas ── */
+#sparkle-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Main container ── */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 40px auto;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 180, 200, 0.35);
+  border-radius: 24px;
+  padding: 44px 40px 48px;
+  box-shadow:
+    0 4px 40px rgba(220, 100, 140, 0.10),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header .crown {
+  font-size: 22px;
+  letter-spacing: 6px;
+  color: #d4879c;
+  display: block;
+  margin-bottom: 6px;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: #5c2d40;
+  letter-spacing: 3px;
+  line-height: 1.2;
+}
+
+.ampersand {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 2.4rem;
+  color: #c4607a;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.1rem;
+  color: #a06070;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px auto;
+  width: 70%;
+}
+
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8a0b4, transparent);
+}
+
+.divider em {
+  color: #e8a0b4;
+  font-size: 15px;
+  font-style: normal;
+}
+
+/* ── Couple photo ── */
+.couple-photo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.couple-photo-wrap img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 180, 200, 0.6);
+  box-shadow:
+    0 0 0 6px rgba(255, 220, 235, 0.4),
+    0 8px 30px rgba(200, 80, 120, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.couple-photo-wrap img:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 0 8px rgba(255, 200, 220, 0.5),
+    0 12px 40px rgba(200, 80, 120, 0.3);
+}
+
+/* Photo upload button (shown when no image set) */
+.photo-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2.5px dashed #e8a0b4;
+  background: rgba(255, 240, 245, 0.6);
+  color: #c4798a;
+  cursor: pointer;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  gap: 8px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.photo-upload-label:hover {
+  background: rgba(255, 225, 235, 0.8);
+  border-color: #d4607a;
+}
+
+.photo-upload-label .upload-icon {
+  font-size: 28px;
+}
+
+#photo-input {
+  display: none;
+}
+
+/* ── Timeline table ── */
+.timeline {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+
+.timeline tbody tr {
+  transition: transform 0.2s ease;
+}
+
+.timeline tbody tr:hover {
+  transform: translateX(4px);
+}
+
+.timeline td {
+  padding: 11px 16px;
+}
+
+.timeline tbody tr:nth-child(odd) td {
+  background: rgba(255, 235, 243, 0.6);
+}
+
+.timeline tbody tr:nth-child(odd) td:first-child {
+  border-radius: 10px 0 0 10px;
+  border-left: 3px solid #e8a0b4;
+}
+
+.timeline tbody tr:nth-child(odd) td:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.timeline tbody tr:nth-child(even) td {
+  background: rgba(255, 248, 245, 0.5);
+}
+
+.timeline tbody tr:nth-child(even) td:first-child {
+  border-radius: 10px 0 0 10px;
+  border-left: 3px solid #f5c2d0;
+}
+
+.timeline tbody tr:nth-child(even) td:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.timeline tbody tr.on-hour td {
+  background: rgba(250, 220, 230, 0.55);
+}
+
+.timeline tbody tr.on-hour td:first-child {
+  border-left: 3px solid #d4607a;
+}
+
+.time {
+  width: 110px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #9a4060;
+  letter-spacing: 1px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.event-cell {
+  color: #6a3045;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  margin-top: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #c08090;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
